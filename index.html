@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Proposal for Srini 💙</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    font-family:'Segoe UI',sans-serif;
+    color:#fff;
+    text-align:center;
+}
+.box{
+    background:rgba(255,255,255,0.12);
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,0,0,0.5);
+    max-width:420px;
+}
+h1{color:#ffb6c1;}
+.name{
+    font-size:26px;
+    color:#87cefa;
+    font-weight:bold;
+}
+button{
+    padding:10px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    margin:10px;
+}
+.yes{background:#ff69b4;color:white;}
+.no{background:#555;color:white;position:relative;}
+
+.scene{
+    display:none;
+    position:relative;
+    height:120px;
+    margin-top:10px;
+}
+.person{
+    font-size:48px;
+    position:absolute;
+    top:20px;
+}
+.left{left:20px; animation: moveLeft 2s forwards;}
+.right{right:20px; animation: moveRight 2s forwards;}
+
+@keyframes moveLeft{
+    to{left:150px;}
+}
+@keyframes moveRight{
+    to{right:150px;}
+}
+
+.hug{
+    font-size:44px;
+    opacity:0;
+    animation: hugShow 1s forwards;
+    animation-delay:2s;
+}
+@keyframes hugShow{
+    to{opacity:1;}
+}
+
+.kiss{
+    font-size:36px;
+    opacity:0;
+    animation: kissPop 1s forwards;
+    animation-delay:3s;
+}
+@keyframes kissPop{
+    0%{transform:scale(0);}
+    100%{transform:scale(1.3); opacity:1;}
+}
+
+.heart{
+    font-size:28px;
+    animation: beat 1s infinite;
+}
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.3);}
+    100%{transform:scale(1);}
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Happy Proposal Day 💖</h1>
+    <div class="name">Srini(Yennanga 💙</div>
+    <p id="text"></p>
+
+    <div id="buttons" style="display:none;">
+        <button class="yes" onclick="yesClick()">Yes 💕</button>
+        <button class="no" onmouseover="moveNo()">No 🙈</button>
+    </div>
+<div id="kissScene" style="display:none;">
+    <div style="font-size:45px;">
+        😘 💋 😘
+    </div>
+    <p style="margin-top:10px;">
+        Even miles apart… a sweet kiss just for you 💙
+    </p>
+</div>
+
+
+    <div class="scene" id="scene">
+        <div class="person left">🧍‍♂️</div>
+        <div class="person right">🧍‍♀️</div>
+        <div class="hug">🤗</div>
+        <div class="kiss">😘</div>
+        <div class="heart">❤️❤️❤️</div>
+        <p>Even miles apart… hug & a sweet kiss for you 💙</p>
+    </div>
+</div>
+
+<script>
+let message =
+"Distance may separate us,\n" +
+"but it can never break us.\n\n" +
+"I choose you, Srini.\n\n" +
+"Will you be mine? 💙";
+
+let i=0;
+function typeWriter(){
+    if(i<message.length){
+        document.getElementById("text").innerHTML +=
+        message.charAt(i)==="\n"?"<br>":message.charAt(i);
+        i++;
+        setTimeout(typeWriter,45);
+    }else{
+        document.getElementById("buttons").style.display="block";
+    }
+}
+typeWriter();
+
+function yesClick(){
+    document.getElementById("buttons").style.display="none";
+    document.getElementById("text").style.display="none";
+    document.getElementById("scene").style.display="block";
+}
+function moveNo(){
+    let b=document.querySelector(".no");
+    b.style.top=Math.random()*40-20+"px";
+    b.style.left=Math.random()*40-20+"px";
+}
+</script>
+
+</body>
+</html>
